@@ -12,8 +12,8 @@ export default function Search() {
     if (!query.trim()) return;
     setLoading(true);
     try {
-      const res = await axios.get(`https://saavn.dev/api/search?query=${query}`);
-      const artistRes = await axios.get(`https://saavn.dev/api/search/artists?query=${query}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/search?query=${query}`);
+      const artistRes = await axios.get(`https://saavn.sumit.co/api/search/artists?query=${query}`);
       setResults({
         songs: res.data.data.songs.results || [],
         albums: res.data.data.albums.results || [],
@@ -30,9 +30,9 @@ export default function Search() {
     try {
       let apiUrl = "";
       if (song.perma_url || song.permaUrl) {
-        apiUrl = `https://saavn.dev/api/songs?link=${encodeURIComponent(song.perma_url || song.permaUrl)}`;
+        apiUrl = `https://saavn.sumit.co/api/songs?link=${encodeURIComponent(song.perma_url || song.permaUrl)}`;
       } else if (song.id) {
-        apiUrl = `https://saavn.dev/api/songs?ids=${song.id}`;
+        apiUrl = `https://saavn.sumit.co/api/songs?ids=${song.id}`;
       } else {
         alert("No valid song reference found.");
         return;
@@ -71,7 +71,7 @@ export default function Search() {
 
  const fetchArtistSongs = async (artistId) => {
   try {
-    const res = await axios.get(`https://saavn.dev/api/artists?id=${artistId}`);
+    const res = await axios.get(`https://saavn.sumit.co/api/artists?id=${artistId}`);
 
     // Sometimes it's res.data.data.topSongs.songs, sometimes it's directly topSongs
     let songsArray = [];

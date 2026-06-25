@@ -13,7 +13,7 @@ export default function Categories() {
 
   const handleClick = async (category) => {
     try {
-      const res = await axios.get(`https://saavn.dev/api/search/songs?query=${category}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/search/songs?query=${category}`);
       const songs = res.data.data.results.slice(0, 50);
 
       if (songs.length) {

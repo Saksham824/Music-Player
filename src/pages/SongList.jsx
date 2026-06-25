@@ -9,7 +9,7 @@ export default function SongList() {
 
   useEffect(() => {
     axios
-      .get(`https://saavn.dev/api/albums?id=${id}`)
+      .get(`https://saavn.sumit.co/api/albums?id=${id}`)
       .then((res) => {
         setAlbum(res.data.data);
       })

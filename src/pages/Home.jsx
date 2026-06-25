@@ -9,10 +9,10 @@ export default function Home() {
   useEffect(() => {
     const fetchRandomData = async () => {
       try {
-        const songRes = await axios.get(`https://saavn.dev/api/search/songs?query=punjabi`);
+        const songRes = await axios.get(`https://saavn.sumit.co/api/search/songs?query=punjabi`);
         setSongs(songRes.data.data.results.slice(0, 20));
 
-        const albumRes = await axios.get(`https://saavn.dev/api/search/albums?query=punjabi`);
+        const albumRes = await axios.get(`https://saavn.sumit.co/api/search/albums?query=punjabi`);
         setAlbums(albumRes.data.data.results.slice(0, 20));
       } catch (err) {
         console.error("Home data fetch failed", err);
@@ -29,7 +29,7 @@ export default function Home() {
         alert("No valid song ID found.");
         return;
       }
-      const res = await axios.get(`https://saavn.dev/api/songs?ids=${song.id}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/songs?ids=${song.id}`);
       const fullSong = res.data.data?.[0];
 
       if (!fullSong) {
@@ -62,7 +62,7 @@ export default function Home() {
 
   const handlePlayAlbum = async (albumId) => {
     try {
-      const res = await axios.get(`https://saavn.dev/api/albums?id=${albumId}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/albums?id=${albumId}`);
       const albumData = res.data.data;
 
       if (!albumData?.songs?.length) {

@@ -12,7 +12,7 @@ export default function Artist() {
   useEffect(() => {
     const fetchArtist = async () => {
       try {
-        const res = await axios.get(`https://saavn.dev/api/artists?id=${id}`);
+        const res = await axios.get(`https://saavn.sumit.co/api/artists?id=${id}`);
         const artistData = res.data.data;
         setSongs(artistData.topSongs || []); // ✅ All songs
         setAlbums(artistData.topAlbums || []); // ✅ All albums
@@ -26,7 +26,7 @@ export default function Artist() {
   // Fetch songs from an album
   const fetchAlbumSongs = async (albumId) => {
     try {
-      const res = await axios.get(`https://saavn.dev/api/albums?id=${albumId}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/albums?id=${albumId}`);
       setAlbumSongs(res.data.data.songs || []);
     } catch (err) {
       console.error("Error fetching album songs", err);
@@ -36,7 +36,7 @@ export default function Artist() {
   // Play a song
   const handlePlay = async (song) => {
     try {
-      const res = await axios.get(`https://saavn.dev/api/songs?ids=${song.id}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/songs?ids=${song.id}`);
       const fullSong = res.data.data?.[0];
       if (!fullSong) return;
 

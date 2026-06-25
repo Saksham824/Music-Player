@@ -9,7 +9,7 @@ export default function Album() {
   useEffect(() => {
     const fetchAlbum = async () => {
       try {
-        const res = await axios.get(`https://saavn.dev/api/albums?id=${id}`);
+        const res = await axios.get(`https://saavn.sumit.co/api/albums?id=${id}`);
         setSongs(res.data.data.songs || []);
       } catch (err) {
         console.error("Error fetching album", err);
@@ -20,7 +20,7 @@ export default function Album() {
 
   const handlePlay = async (song) => {
     try {
-      const res = await axios.get(`https://saavn.dev/api/songs?ids=${song.id}`);
+      const res = await axios.get(`https://saavn.sumit.co/api/songs?ids=${song.id}`);
       const fullSong = res.data.data?.[0];
       if (!fullSong) return;
 
